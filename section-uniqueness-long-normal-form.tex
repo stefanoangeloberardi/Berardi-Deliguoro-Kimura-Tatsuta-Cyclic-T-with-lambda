@@ -1,5 +1,11 @@
 %!TEX root = 20240420-Berardi-version-main.tex
+
+%%%%%%%%%%%%%%%
+%local macro 15/10/2026
+%%%%%%%%%%%%%%%
 \newcommand{\Confl} {{\tt Confl}}
+\newcommand{ \NormalForm} {{\tt NF}}
+%%%%%%%%%%%%%%%
 
 %\section{Appendix: Uniqueness of normal form for closed terms of $\CTlambda$ of type $\N$}
 %\label{section-uniqueness-normal-form}
@@ -41,6 +47,13 @@ It is easily shown that $\sim_A$ is symmetric by the definition. We will prove t
 
 %18:05 15/10/2026
 
+\begin{lemma}[Application to a variable and Normalization]
+\label{lemma-application-variable}
+Assume $t:A \rightarrow B$ and $x \not \in \FV(t)$, $tx:B$ and $u \in \NormalForm(t)$. 
+Then either $ux \in \NormalForm(tx)$ or $u = \lambda x:C. v$ and $v \in \NormalForm(tx)$. 
+\end{lemma}
+
+
 \begin{lemma}[$\sim_A$ and Confluence]
 \label{lemma-confluence}
 Assume $t,u:A$ in $\CTlambda$.
@@ -62,11 +75,26 @@ We prove points \ref{lemma-confluence-01} and \ref{lemma-confluence-02} by simul
 \item
 Assume $A=N$. Then $t \sim_N u$ is defined as $t \Confl_N u$ and $x \Confl_N x$ holds because $x$ is a normal form and $x = x$.
 \item
-Assume the thesis for $A$ in order to prove it for $C \rightarrow A$.
+Assume the thesis for $C, A$ in order to prove it for $C \rightarrow A$. 
+\begin{enumerate}
+\item
+We assume $t \sim_{C \rightarrow A} u$ in order to prove $t \Confl_A u$. For, we assume $t_1$, $u_1$ normal forms of $t$, $u$ in order to prove $t_1 = \eta u_1$. Pick any $x \not \in FV(t) \cup \FV(u)$. By induction hypothesis on $C$ we have $x \sim_C x$, by definition of $\sim_{C \rightarrow A}$ we deduce $tx \sim_A ux$ and by induction hypothesis on $A$ we have $tx \Confl_A ux$. By Lemma  \ref{lemma-application-variable} for $t_1$ we have $t_1 x$ normal form of $tx$ or $t_1  = \lambda x:C.t_2$ and $t_2$ normal form of $tx$. By Lemma  \ref{lemma-application-variable} for $u_1$ we have $u_1 x$ normal form of $ux$ or $u_1  = \lambda x:C.u_2$ and $u_2$ normal form of $ux$. There are four subcases.
+
+If $t_1 x$ normal form of $tx$ and $u_1 x$ normal form of $ux$ then by $tx \Confl_A ux$ we have $t_1 x =_\eta u_1 x$ and $t_1 = \eta u_1$. 
+
+If $t_1  = \lambda x:C.t_2$ and $t_2$ normal form of $tx$ and $u_1  = \lambda x:C.u_2$ and $u_2$ normal form of $ux$ then by $tx \Confl_A ux$ we have $t_2 = \eta u_2$ and we conclude $t_1 =\eta u_1$. 
+
+If $t_1  = \lambda x:C.t_2$ and $t_2$ normal form of $tx$ and $u_1  = \lambda x:C.u_2$ and $u_1 x$ normal form of $ux$ then by $tx \Confl_A ux$ we have $t_2 = \eta u_1 x$ and we conclude $t_1 = \lambda x:C.t_2 =\eta \lambda x:C.u_1x =\eta u_1$. 
+
+If $u_1  = \lambda x:C.u_2$ and $u_2$ normal form of $ux$ and $t_1  = \lambda x:C.t_2$ and $t_1 x$ normal form of $tx$ then we switch the roles of $t$ and $u$.
 %14:37 16/10/2026
 
+\item
+We assume $x:C \rightarrow A$ in order to prove that $x \sim_{C \rightarrow A} x$. For, we assume $c \sim_C c'$ and $\vec{a} \sim_{\vec{A}} \vec{a}'$ in order to prove $xc\vec{a} \Confl xc'\vec{a}'$. Suppose $t_1$ and $u_1$ are normal forms of
+$xc\vec{a}$ and $xc'\vec{a}'$. Then there are normal forms $c_1$ of $c$, $c'_1$ of $c'$, $\vec{a}_1$ of $\vec{a}$, $\vec{a}'_1$ of $\vec{a}'$ such that $t_1 = xc_1\vec{a}_1$ and $u_1 = xc'_1\vec{a'}_1$. By induction hypothesis on $C$ and $\vec{A}$ we have $c_1 = \eta c'_1$ and $\vec{a}_1 =\eta \vec{a}'_1$. We conclude $t_1 =\eta u_1$, as wished.
 \end{enumerate}
-
+\end{enumerate}
+Assume $\vec{x}:\vec{A} \vdash  t_1 \sim_{A} t_2$ in order to prove that $t \Confl_A u$. We just proved that $\vec{x} \sim_{\vec{A}} \vec{x}$. From it we deduce $t = t[\vec{x}/\vec{x}] \Confl_A u[\vec{x}/\vec{x}]  = u$.
 \end{proof}
 
 \begin{definition}[U-counterexample]
